@@ -1,0 +1,22 @@
+# Hidden files and folders
+.*
+!.tool-versions
+!.gitignore
+!.github
+!.dependabot
+!__pycache__
+!.terraform.lock.hcl
+
+# IntelliJ IDEA
+.idea
+*.iml
+*.ipr
+*.iws
+
+# Project files & folders
+node_modules
+target
+*.tfstate
+*.tfplan
+requirements.txt
+_resubscriber
