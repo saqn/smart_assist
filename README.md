@@ -1,3 +1,15 @@
+# Overview
+Smart Assist is a conversational AI application designed to assist partner-customer communication by providing relevant information and suggestions based on the context of customer inquiry cases.
+
+### Install dependencies:
+
+    pip install -r requirements.txt
+
+### Start FastAPI server:
+
+    uvicorn app.main:app --reload
+
+### Functional Requirements
 - Mix of chinese and german words, should reply in english
 - Don't PII(Phone no, email, address, full name, bank address, account no etc.)
 - Order no, receipt no, SKU
@@ -12,7 +24,9 @@
 - Flagging partner responses
 - Add multi shot examples for prompt with json response
 
-Technical requirements
+- Tone control of the response -> (formal, empathetic, concise, detailed). Judges will love the flexibility)
+
+### Technical requirements
 - Model capacity
 - CPU, GPU requirements
 - Specific capabilities for specific model
