@@ -9,13 +9,16 @@ def polish_partner_reply(raw_reply: str) -> str:
   prompt = f"""
 You are an AI assistant that improves customer service replies.
 
+If any part of the conversation contains non-English text (e.g., Chinese, German), translate it to English before analysis. Always respond in English only.
+After translation, rewrite the message to:
 Take the following message written by a partner and rewrite it to:
 - Fix spelling and grammar
 - Block or remove any inappropriate or spam-like words
 - Keep the message under 500 characters, without randomly cutting content
 - Preserve meaning and tone
 - Make it concise, professional, and neutral
-- Understand the
+- Use formal and respectful language to maintain atmost professionalism
+- Avoid slang or overly casual phrases like babysitters/bad tone
 
 Formatting rules:
 - Begin with "Hi,"
@@ -36,7 +39,8 @@ Original message:
       json={
         "model": MODEL_NAME,
         "prompt": prompt,
-        "temperature": 0.3
+        "temperature": 0.2,
+        "num_predict": 400
       },
       stream=True,
       timeout=60

@@ -32,7 +32,7 @@ Conversation:
 
   response = requests.post(
     "http://localhost:11434/api/generate",
-    json={"model": "mistral", "prompt": prompt, "temperature": 0.2},
+    json={"model": "mistral", "prompt": prompt, "temperature": 0.1},
     stream=True,
     timeout=120
   )
